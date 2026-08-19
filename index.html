@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BraginDev — Технический субподрядчик для агентств и интеграторов</title>
+<meta name="description" content="Разрабатываем сайты, мобильные приложения и ИИ-решения, внедряем 1С — под вашим брендом, по NDA, в срок. Подключаемся на любом этапе проекта.">
+<style>
+/* ===== Industry design system — tokens ===== */
+@import url('https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;700&family=Barlow+Condensed:wght@400;600&display=swap');
+
+:root {
+  --color-bg: #f2f2f3;
+  --color-surface: #e9e9ea;
+  --color-text: #1d1f20;
+  --color-accent: #5980a6;
+  --color-accent-600: #597ea3;
+  --color-accent-700: #416180;
+  --color-accent-400: #94bce3;
+  --color-divider: color-mix(in srgb, #1d1f20 16%, transparent);
+  --font-heading: "Barlow Condensed", system-ui, sans-serif;
+  --font-body: "Barlow", system-ui, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+h1, h2, h3, h4 { font-family: var(--font-heading); font-weight: 600; margin: 0; }
+p { margin: 0; }
+a { color: var(--color-accent-700); text-underline-offset: 3px; }
+a:hover { color: var(--color-accent); }
+::selection { background: color-mix(in srgb, var(--color-accent) 30%, transparent); }
+:focus { outline: none; }
+:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+
+.wrap { max-width: 1200px; margin: 0 auto; padding: 0 clamp(20px, 5vw, 72px); }
+
+/* — buttons — */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  cursor: pointer; text-decoration: none;
+  font-family: var(--font-heading); font-weight: 600;
+  font-size: 15px; line-height: 1.2;
+  padding: 12px 20px; border-radius: 0;
+  min-height: 44px;
+}
+.btn-primary { background: var(--color-accent); color: var(--color-bg); border: 1px solid var(--color-accent); }
+.btn-primary:hover { background: var(--color-accent-600); }
+.btn-primary:active { background: var(--color-accent-700); }
+.btn-secondary { background: transparent; color: var(--color-text); border: 1px solid var(--color-divider); }
+.btn-secondary:hover { background: color-mix(in srgb, var(--color-text) 7%, transparent); }
+.btn-secondary:active { background: color-mix(in srgb, var(--color-text) 14%, transparent); }
+
+/* — tags — */
+.tag { display: inline-flex; align-items: center; border-radius: 0; }
+.tag-outline {
+  font-size: 12px; padding: 5px 12px; letter-spacing: 0.04em; text-transform: uppercase;
+  color: var(--color-accent-700); border: 1px solid var(--color-accent-400);
+}
+.tag-neutral {
+  font-size: 11px; padding: 3px 10px;
+  background: color-mix(in srgb, var(--color-text) 6%, transparent);
+  color: color-mix(in srgb, var(--color-text) 70%, transparent);
+}
+
+/* — blueprint frame — */
+.blueprint { position: relative; border: 1px solid var(--color-divider); border-radius: 0; }
+.blueprint > .corner { position: absolute; width: 11px; height: 11px; color: color-mix(in srgb, var(--color-text) 55%, transparent); }
+.blueprint > .corner::before, .blueprint > .corner::after { content: ""; position: absolute; background: currentColor; }
+.blueprint > .corner::before { left: 5px; top: 0; width: 1px; height: 100%; }
+.blueprint > .corner::after { top: 5px; left: 0; width: 100%; height: 1px; }
+.blueprint > .corner.tl { top: -6px; left: -6px; }
+.blueprint > .corner.tr { top: -6px; right: -6px; }
+.blueprint > .corner.bl { bottom: -6px; left: -6px; }
+.blueprint > .corner.br { bottom: -6px; right: -6px; }
+
+/* — nav — */
+.nav {
+  display: flex; align-items: center; gap: 28px; flex-wrap: wrap;
+  max-width: 1344px; margin: 0 auto; padding: 20px clamp(20px, 5vw, 72px);
+}
+.nav-brand { font-family: var(--font-heading); font-weight: 600; font-size: 20px; letter-spacing: 0.01em; margin-right: auto; }
+.nav a:not(.btn) { color: inherit; text-decoration: none; font-size: 14px; letter-spacing: 0.02em; }
+.nav a:not(.btn):hover { color: var(--color-accent); }
+
+/* — section header kit — */
+.kicker { display: block; font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-accent-700); margin-bottom: 12px; }
+.hairline { height: 1px; background: var(--color-divider); margin-bottom: 20px; }
+.h2 { font-size: clamp(30px, 3.4vw, 44px); line-height: 1.06; letter-spacing: 0.01em; text-transform: uppercase; margin: 0 0 44px; }
+
+section { padding: 24px 0 72px; }
+.section-hero { padding: 88px 0 72px; }
+.section-contacts { padding: 24px 0 88px; }
+
+/* — muted text tones — */
+.tone-82 { color: color-mix(in srgb, var(--color-text) 82%, transparent); }
+.tone-80 { color: color-mix(in srgb, var(--color-text) 80%, transparent); }
+.tone-78 { color: color-mix(in srgb, var(--color-text) 78%, transparent); }
+.tone-70 { color: color-mix(in srgb, var(--color-text) 70%, transparent); }
+.tone-60 { color: color-mix(in srgb, var(--color-text) 60%, transparent); }
+
+/* — hero — */
+.h1 {
+  font-size: clamp(40px, 5.6vw, 82px); line-height: 1.04; letter-spacing: 0.01em;
+  text-transform: uppercase; margin: 0 0 0 -0.052em; max-width: 20ch;
+}
+.h1 span { display: block; }
+.hero-sub { font-size: 17px; line-height: 1.55; max-width: 62ch; margin: 32px 0 0; }
+.hero-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 32px; }
+.hero-trust { display: flex; flex-wrap: wrap; gap: 10px; list-style: none; padding: 0; margin: 40px 0 0; }
+
+/* — about / contacts split blocks — */
+.split-2 { padding: clamp(24px, 3.4vw, 44px); display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 24px clamp(28px, 5vw, 72px); align-items: start; }
+.split-2 h2 { font-size: clamp(24px, 2.4vw, 32px); line-height: 1.1; }
+.split-2 p { font-size: 16px; line-height: 1.6; }
+
+.contacts-split { padding: clamp(28px, 4vw, 56px); display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 36px clamp(28px, 5vw, 80px); align-items: start; }
+
+/* — services grid — */
+.grid-auto { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: clamp(24px, 3vw, 48px); }
+.card-blueprint { padding: 24px; }
+.card-blueprint h3 { font-size: 22px; line-height: 1.15; letter-spacing: 0.02em; text-transform: uppercase; margin: 0 0 16px; }
+.card-blueprint p { font-size: 15px; line-height: 1.6; }
+
+/* — why rows — */
+.why-row {
+  display: grid; grid-template-columns: 56px minmax(0, 1fr) minmax(0, 1.7fr);
+  align-items: baseline; gap: 8px 28px; padding: 20px 24px;
+  border-bottom: 1px solid var(--color-divider);
+}
+.why-row:last-child { border-bottom: none; }
+.why-num { font-size: 13px; font-weight: 600; letter-spacing: 0.08em; color: var(--color-accent-700); }
+.why-title { font-size: 20px; letter-spacing: 0.02em; text-transform: uppercase; overflow-wrap: break-word; hyphens: auto; }
+.why-desc { font-size: 15px; line-height: 1.55; }
+
+/* — process — */
+.process-list { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: clamp(20px, 2.4vw, 36px); }
+.process-list li { border-top: 1px solid var(--color-divider); padding-top: 16px; }
+.process-num { display: block; font-size: 32px; line-height: 1; color: var(--color-accent-700); margin-bottom: 12px; }
+.process-list h4 { font-size: 18px; letter-spacing: 0.02em; text-transform: uppercase; margin: 0 0 8px; }
+.process-list p { font-size: 14px; line-height: 1.55; }
+
+/* — cases — */
+.case-card { padding: 24px; display: flex; flex-direction: column; gap: 14px; }
+.case-kicker { font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-accent-700); }
+.case-card h3 { font-size: 21px; line-height: 1.15; letter-spacing: 0.02em; text-transform: uppercase; }
+.case-card p { font-size: 15px; line-height: 1.6; }
+.case-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; }
+
+/* — formats table — */
+.formats-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1px;
+  background: var(--color-divider); border: 1px solid var(--color-divider);
+}
+.formats-cell { background: var(--color-bg); padding: 24px; }
+.formats-cell h4 { font-size: 19px; letter-spacing: 0.02em; text-transform: uppercase; margin: 0 0 10px; }
+.formats-cell p { font-size: 14px; line-height: 1.55; }
+
+/* — FAQ — */
+.faq-list { display: grid; gap: 0; max-width: 900px; }
+.faq-list details { border-top: 1px solid var(--color-divider); padding: 18px 0; }
+.faq-list details:last-child { border-bottom: 1px solid var(--color-divider); }
+.faq-list summary {
+  display: flex; align-items: baseline; gap: 16px; cursor: pointer; list-style: none;
+  font-family: var(--font-heading); font-weight: 600; font-size: 20px; letter-spacing: 0.02em; text-transform: uppercase;
+}
+.faq-list summary::-webkit-details-marker { display: none; }
+.faq-list summary span:first-child { flex: 1; }
+.faq-plus { font-family: var(--font-body); font-weight: 400; font-size: 18px; color: var(--color-accent-700); transition: transform 0.18s ease; }
+details[open] .faq-plus { transform: rotate(45deg); }
+.faq-list p { margin: 12px 0 0; font-size: 15px; line-height: 1.6; max-width: 68ch; }
+
+/* — contacts dl — */
+.contacts-dl { margin: 0; display: grid; grid-template-columns: max-content 1fr; gap: 14px 24px; align-items: baseline; font-size: 15px; }
+.contacts-dl dt { font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; }
+.contacts-dl dd { margin: 0; }
+.contacts-dl a { text-decoration: none; }
+
+/* — footer — */
+footer {
+  border-top: 1px solid var(--color-divider); padding: 28px 0 48px;
+  display: flex; flex-wrap: wrap; gap: 12px 32px; align-items: baseline; font-size: 13px;
+}
+.footer-brand { font-family: var(--font-heading); font-weight: 600; font-size: 16px; color: var(--color-text); }
+.footer-right { margin-left: auto; }
+
+/* ===== Responsive ===== */
+@media (max-width: 480px) {
+  .nav a:not(.btn) { display: none; }
+  .btn { padding: 14px 20px; }
+}
+
+@media (max-width: 880px) {
+  .split-2, .contacts-split { grid-template-columns: 1fr !important; gap: 40px !important; }
+  .why-row { grid-template-columns: 56px 1fr; row-gap: 6px; }
+  .why-desc { grid-column: 1 / -1; }
+}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <span class="nav-brand">BraginDev</span>
+  <a href="#services">Услуги</a>
+  <a href="#cases">Кейсы</a>
+  <a href="#process">Процесс</a>
+  <a href="#about">О нас</a>
+  <a href="#contacts">Контакты</a>
+  <a href="#contacts" class="btn btn-primary">Обсудить проект</a>
+</nav>
+
+<main class="wrap">
+
+  <!-- Hero -->
+  <section class="section-hero">
+    <h1 class="h1">
+      <span>WHITE LABEL СУБПОДРЯДЧИК</span>
+      <span>для агентств и интеграторов</span>
+    </h1>
+    <p class="hero-sub tone-82">Разрабатываем сайты и мобильные приложения, внедряем 1С — под вашим брендом, по NDA, в срок. Подключаемся на любом этапе проекта, включая доделку за другими исполнителями.</p>
+    <div class="hero-actions">
+      <a href="#contacts" class="btn btn-primary">Получить оценку проекта</a>
+      <a href="#services" class="btn btn-secondary">Что мы делаем</a>
+    </div>
+    <ul class="hero-trust">
+      <li class="tag tag-outline">Работаем по NDA</li>
+      <li class="tag tag-outline">White label</li>
+      <li class="tag tag-outline">Договор субподряда</li>
+      <li class="tag tag-outline">Отчётность на каждом этапе</li>
+    </ul>
+  </section>
+
+  <!-- Блок доверия -->
+  <section id="about">
+    <div class="blueprint split-2">
+      <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+      <h2>Нам доверяют разработку агентства и интеграторы, которым важен результат, а не процесс</h2>
+      <p class="tone-80">Выполняем субподрядные проекты для digital-агентств и системных интеграторов из топа рынка. Работаем под NDA — поэтому чаще всего остаёмся «невидимым» подрядчиком за вашим брендом.</p>
+    </div>
+  </section>
+
+  <!-- Услуги -->
+  <section id="services">
+    <span class="kicker">01 · Услуги</span>
+    <div class="hairline"></div>
+    <h2 class="h2">Что мы делаем</h2>
+    <div class="grid-auto">
+      <div class="blueprint card-blueprint">
+        <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+        <h3>Разработка сайтов</h3>
+        <p class="tone-78">Корпоративные сайты, интернет-магазины, лендинги, порталы. Frontend и backend, интеграции с CRM и платёжными системами. Берём проект на любом этапе — от нуля или на доработку.</p>
+      </div>
+      <div class="blueprint card-blueprint">
+        <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+        <h3>Искусственный интеллект</h3>
+        <p class="tone-78">Внедрение чат-ботов, ИИ в 1С, помощник продаж, цифровой сотрудник.</p>
+      </div>
+      <div class="blueprint card-blueprint">
+        <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+        <h3>Внедрение 1С</h3>
+        <p class="tone-78">Внедрение и доработка конфигураций 1С (УТ, ЗУП, ERP, УХ, ДО, Бухгалтерия), интеграции с внешними системами, миграция данных, техподдержка.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Почему субподряд -->
+  <section>
+    <span class="kicker">02 · Почему субподряд</span>
+    <div class="hairline"></div>
+    <h2 class="h2" style="max-width:26ch; margin-bottom:12px;">Почему агентства передают нам проекты</h2>
+    <p class="tone-78" style="font-size:17px; max-width:56ch; margin-bottom:40px;">Мы встраиваемся в вашу работу с клиентом, а не конкурируем за него</p>
+    <div class="blueprint">
+      <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+      <div class="why-row">
+        <span class="why-num">01</span>
+        <span class="why-title">NDA и white label</span>
+        <span class="why-desc tone-78">Работаем под вашим брендом, конечный клиент не видит нас в цепочке.</span>
+      </div>
+      <div class="why-row">
+        <span class="why-num">02</span>
+        <span class="why-title">Прозрачные сроки и SLA</span>
+        <span class="why-desc tone-78">Фиксируем этапы и дедлайны в договоре, регулярно отчитываемся о статусе.</span>
+      </div>
+      <div class="why-row">
+        <span class="why-num">03</span>
+        <span class="why-title">Гибкое масштабирование</span>
+        <span class="why-desc tone-78">Подключаем нужное количество специалистов под нагрузку вашего проекта.</span>
+      </div>
+      <div class="why-row">
+        <span class="why-num">04</span>
+        <span class="why-title">Вход на любом этапе</span>
+        <span class="why-desc tone-78">В том числе перезапускаем или доделываем то, что не довёл предыдущий подрядчик.</span>
+      </div>
+      <div class="why-row">
+        <span class="why-num">05</span>
+        <span class="why-title">Понятная коммуникация</span>
+        <span class="why-desc tone-78">Один ответственный менеджер со стороны BraginDev, без размытой зоны ответственности.</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Процесс -->
+  <section id="process">
+    <span class="kicker">03 · Процесс</span>
+    <div class="hairline"></div>
+    <h2 class="h2">Процесс сотрудничества</h2>
+    <ol class="process-list">
+      <li>
+        <span class="process-num">01</span>
+        <h4>Заявка и бриф</h4>
+        <p class="tone-78">Обсуждаем задачу, объём и сроки.</p>
+      </li>
+      <li>
+        <span class="process-num">02</span>
+        <h4>Оценка и смета</h4>
+        <p class="tone-78">Присылаем расчёт по срокам, составу команды и бюджету.</p>
+      </li>
+      <li>
+        <span class="process-num">03</span>
+        <h4>Договор и NDA</h4>
+        <p class="tone-78">Подписываем субподрядный договор и соглашение о конфиденциальности.</p>
+      </li>
+      <li>
+        <span class="process-num">04</span>
+        <h4>Разработка с демо</h4>
+        <p class="tone-78">Работаем спринтами, показываем промежуточные результаты.</p>
+      </li>
+      <li>
+        <span class="process-num">05</span>
+        <h4>Сдача и поддержка</h4>
+        <p class="tone-78">Передаём проект и, при необходимости, остаёмся на технической поддержке.</p>
+      </li>
+    </ol>
+  </section>
+
+  <!-- Кейсы -->
+  <section id="cases">
+    <span class="kicker">04 · Кейсы</span>
+    <div class="hairline"></div>
+    <h2 class="h2" style="margin-bottom:12px;">Кейсы под NDA</h2>
+    <p class="tone-78" style="font-size:17px; max-width:56ch; margin-bottom:44px;">Названия заказчиков и агентств не раскрываем — описываем задачу, стек и результат</p>
+    <div class="grid-auto" style="grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));">
+      <article class="blueprint case-card">
+        <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+        <span class="case-kicker">Digital-агентство · E-commerce</span>
+        <h3>Интернет-магазин на 40 000 SKU</h3>
+        <p class="tone-78">Собрали каталог, корзину и оплату, связали с 1С:УТ по обмену остатками и ценами. Работали под брендом агентства.</p>
+        <div class="case-tags">
+          <span class="tag tag-neutral">Backend</span>
+          <span class="tag tag-neutral">1С:УТ</span>
+          <span class="tag tag-neutral">Оплаты</span>
+        </div>
+      </article>
+      <article class="blueprint case-card">
+        <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+        <span class="case-kicker">Системный интегратор · Производство</span>
+        <h3>Внедрение 1С:ERP на два завода</h3>
+        <p class="tone-78">Доработали конфигурацию под производственный учёт, перенесли данные из legacy-системы, обучили ключевых пользователей.</p>
+        <div class="case-tags">
+          <span class="tag tag-neutral">1С:ERP</span>
+          <span class="tag tag-neutral">Миграция</span>
+          <span class="tag tag-neutral">Поддержка</span>
+        </div>
+      </article>
+      <article class="blueprint case-card">
+        <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+        <span class="case-kicker">Digital-агентство · Услуги</span>
+        <h3>ИИ-помощник продаж в CRM</h3>
+        <p class="tone-78">Чат-бот и ассистент менеджера: подсказки по сделке, автоответы на типовые запросы, сводки по переписке.</p>
+        <div class="case-tags">
+          <span class="tag tag-neutral">LLM</span>
+          <span class="tag tag-neutral">CRM</span>
+          <span class="tag tag-neutral">Чат-бот</span>
+        </div>
+      </article>
+      <article class="blueprint case-card">
+        <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+        <span class="case-kicker">Агентство · Спасение проекта</span>
+        <h3>Доделка портала за подрядчиком</h3>
+        <p class="tone-78">Провели аудит чужого кода, закрыли критичные баги и довели проект до сдачи в согласованный с клиентом срок.</p>
+        <div class="case-tags">
+          <span class="tag tag-neutral">Аудит кода</span>
+          <span class="tag tag-neutral">Рефакторинг</span>
+          <span class="tag tag-neutral">Сдача</span>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- Форматы работы -->
+  <section>
+    <span class="kicker">05 · Условия</span>
+    <div class="hairline"></div>
+    <h2 class="h2">Форматы работы</h2>
+    <div class="formats-grid">
+      <div class="formats-cell">
+        <h4>Проектная команда</h4>
+        <p class="tone-78">Берём проект целиком, от анализа до сдачи.</p>
+      </div>
+      <div class="formats-cell">
+        <h4>Выделенные специалисты</h4>
+        <p class="tone-78">Усиливаем вашу команду разработчиками на аутстафф.</p>
+      </div>
+      <div class="formats-cell">
+        <h4>Фикс-прайс или часы</h4>
+        <p class="tone-78">Выбираем модель оплаты под тип задачи.</p>
+      </div>
+      <div class="formats-cell">
+        <h4>White label</h4>
+        <p class="tone-78">Работаем под вашим брендом без упоминания BraginDev.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section>
+    <span class="kicker">06 · FAQ</span>
+    <div class="hairline"></div>
+    <h2 class="h2" style="margin-bottom:36px;">Частые вопросы</h2>
+    <div class="faq-list">
+      <details open>
+        <summary><span>Работаете ли вы по NDA?</span><span class="faq-plus">+</span></summary>
+        <p class="tone-78">Да, подписываем NDA перед началом обсуждения деталей проекта — это стандартная практика для всех партнёров.</p>
+      </details>
+      <details>
+        <summary><span>Как быстро вы подключаетесь к проекту?</span><span class="faq-plus">+</span></summary>
+        <p class="tone-78">Обычно даём предварительную оценку в течение 1–2 рабочих дней после брифа, старт работ — по согласованию сроков.</p>
+      </details>
+      <details>
+        <summary><span>Берёте ли проекты «на подхвате», если сорвался другой подрядчик?</span><span class="faq-plus">+</span></summary>
+        <p class="tone-78">Да, у нас есть опыт входа в проекты на середине пути, в том числе с аудитом и доработкой чужого кода и конфигураций.</p>
+      </details>
+      <details>
+        <summary><span>Есть ли минимальный объём проекта?</span><span class="faq-plus">+</span></summary>
+        <p class="tone-78">Берёмся за разные задачи — от одного часа до длительных проектов.</p>
+      </details>
+      <details>
+        <summary><span>Как строится коммуникация в процессе работы?</span><span class="faq-plus">+</span></summary>
+        <p class="tone-78">За проектом закрепляется один ответственный менеджер, отчётность и статусы — на регулярной основе, например еженедельно.</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- Контакты -->
+  <section id="contacts" class="section-contacts">
+    <div class="blueprint contacts-split">
+      <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+      <div>
+        <span class="kicker" style="margin-bottom:16px;">07 · Контакты</span>
+        <h2 class="h2" style="margin-bottom:16px;">Обсудим ваш проект</h2>
+        <p class="tone-80" style="font-size:17px; line-height:1.55; max-width:46ch; margin-bottom:28px;">Расскажите о задаче — вернёмся с оценкой сроков и бюджета в течение 1–2 рабочих дней.</p>
+        <div class="hero-actions" style="margin-top:0;">
+          <a href="https://t.me/BraginDevbot" class="btn btn-primary" target="_blank" rel="noopener">Написать в Telegram</a>
+          <a href="mailto:bragin@bragindev.com" class="btn btn-secondary">Написать на e-mail</a>
+        </div>
+      </div>
+      <dl class="contacts-dl">
+        <dt class="tone-60">Телефон</dt>
+        <dd><a href="tel:+79930827862">+7 993 082-78-62</a></dd>
+        <dt class="tone-60">E-mail</dt>
+        <dd><a href="mailto:bragin@bragindev.com">bragin@bragindev.com</a></dd>
+        <dt class="tone-60">Telegram</dt>
+        <dd><a href="https://t.me/BraginDevbot" target="_blank" rel="noopener">@BraginDevbot</a></dd>
+        <dt class="tone-60">Формат</dt>
+        <dd class="tone-78">Договор субподряда, NDA, white label</dd>
+      </dl>
+    </div>
+  </section>
+
+  <footer>
+    <span class="footer-brand">BraginDev</span>
+    <span class="tone-70">© 2026. Все права защищены.</span>
+    <span class="footer-right tone-70">Технический субподряд · NDA · White label</span>
+  </footer>
+
+</main>
+
+</body>
+</html>
